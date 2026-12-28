@@ -9,10 +9,9 @@ public class EmployeeController {
 
     private final List<Employee> employees = new ArrayList<>();
 
-    public EmployeeController() {
-        employees.add(new Employee(101L, "Ravi", 50000));
-        employees.add(new Employee(102L, "Kumar", 60000));
-        employees.add(new Employee(103L, "David", 70000));
+  public EmployeeController() {
+            resetEmployees();
+
     }
 
     // CREATE
@@ -65,5 +64,13 @@ public class EmployeeController {
         return removed
                 ? "Employee deleted successfully"
                 : "Employee not found";
+    }
+
+    public void resetEmployees() {
+        employees.clear();
+
+        employees.add(new Employee(101L, "Ravi", 50000));
+        employees.add(new Employee(102L, "Kumar", 60000));
+        employees.add(new Employee(103L, "David", 70000));
     }
 }
