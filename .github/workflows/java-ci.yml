@@ -41,7 +41,11 @@ jobs:
       - name: Build using Maven
         run: mvn --batch-mode clean verify
 
-      # Step 5: Upload generated JAR
+      # Step 5: Run JUnit test cases
+      - name: Run JUnit test cases
+        run: mvn --batch-mode test
+
+      # Step 6: Upload generated JAR
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
